@@ -135,12 +135,27 @@ function createChartBar(label, score, maxScore, type) {
     const percentage = (score / maxScore) * 100;
     bar.style.width = `${percentage}%`;
 
+    barWrapper.appendChild(bar);
+
     const valueEl = document.createElement('span');
     valueEl.className = 'chart-bar-value';
     valueEl.textContent = score;
-    bar.appendChild(valueEl);
 
-    barWrapper.appendChild(bar);
+    if (percentage >= 100) {
+        // Value inside the bar (for max score / full-width bars)
+        bar.appendChild(valueEl);
+    } else {
+        // Value to the right of the bar
+        valueEl.style.position = 'absolute';
+        valueEl.style.left = `${percentage}%`;
+        valueEl.style.top = '50%';
+        valueEl.style.transform = 'translateY(-50%)';
+        valueEl.style.paddingLeft = '6px';
+        valueEl.style.color = '#333';
+        valueEl.style.textShadow = 'none';
+        barWrapper.appendChild(valueEl);
+    }
+
     container.appendChild(barWrapper);
 
     return container;
